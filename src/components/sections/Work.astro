@@ -1,0 +1,144 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import { getDict, defaultLocale, type Locale } from '@/i18n';
+
+const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
+const { work, ui } = getDict(locale);
+const t = ui.workSection;
+
+const span = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7'];
+const trackVh = 100 + (work.length - 1) * 58; // scroll length for the pinned fan
+---
+
+<section id="trabajo" class="scroll-mt-24 bg-surface">
+  <div class="mx-auto max-w-[1240px] px-4 pt-[var(--spacing-section)] sm:px-6">
+    <SectionHeading eyebrow={t.eyebrow} title={t.title} description={t.description} />
+  </div>
+
+  <!-- Desktop: scroll-driven 3D fan (shown by JS on lg + motion) -->
+  <div id="work-track" class="hidden" style={`height: ${trackVh}vh;`}>
+    <div class="sticky top-0 flex h-screen items-center justify-center overflow-x-clip">
+      <div id="work-fan" class="relative w-full max-w-[1180px] [perspective:1300px]">
+        {
+          work.map((item, i) => (
+            <article
+              class="work-card card-3d absolute left-1/2 top-1/2 overflow-hidden rounded-[var(--radius-card)] border border-border bg-canvas"
+              data-i={i}
+              style="opacity: 0;"
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                draggable="false"
+                class="absolute inset-0 size-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+              <span class="absolute right-4 top-4 rounded-full bg-canvas/90 px-3 py-1.5 font-display text-sm font-semibold text-ink backdrop-blur">
+                {item.result}
+              </span>
+              <div class="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-6">
+                <span class="text-xs font-medium uppercase tracking-[0.14em] text-white/70">
+                  {item.category}
+                </span>
+                <h3 class="font-display text-2xl font-semibold text-white">{item.title}</h3>
+                <p class="line-clamp-2 max-w-md text-sm text-white/85">{item.blurb}</p>
+              </div>
+            </article>
+          ))
+        }
+
+        <div
+          id="work-dots"
+          class="absolute -bottom-1 left-1/2 z-[120] flex -translate-x-1/2 items-center gap-2.5"
+        >
+          {
+            work.map((_, i) => (
+              <button
+                type="button"
+                class="work-dot size-2 rounded-full bg-ink/25 transition-colors"
+                aria-current={i === 0 ? 'true' : 'false'}
+                aria-label={`${t.dotAria} ${i + 1}`}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile: swipe carousel · lg (no-JS) / reduced-motion: static grid -->
+  <div id="work-grid" class="mx-auto max-w-[1240px] pb-[var(--spacing-section)] pt-10">
+    <div
+      class="work-carousel flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:px-6 lg:grid lg:grid-cols-12 lg:gap-5 lg:overflow-visible lg:[scroll-snap-type:none]"
+    >
+      {
+        work.map((item, i) => (
+          <article
+            class:list={[
+              'card-3d card-3d-hover group relative flex shrink-0 w-[84%] snap-center flex-col overflow-hidden rounded-[var(--radius-xl2)] border border-border bg-canvas sm:w-[60%] lg:w-auto',
+              span[i] ?? 'lg:col-span-6',
+            ]}
+          >
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <img
+                src={item.image}
+                alt={item.title}
+                loading="lazy"
+                width="1200"
+                height="750"
+                class="size-full object-cover transition-transform duration-[600ms] ease-[var(--ease-snappy)] group-hover:scale-[1.03]"
+              />
+              <span class="absolute right-4 top-4 rounded-full bg-canvas/90 px-3 py-1.5 font-display text-sm font-semibold text-ink backdrop-blur">
+                {item.result}
+              </span>
+            </div>
+            <div class="flex flex-col gap-3 p-5 sm:p-6">
+              <span class="text-xs font-medium uppercase tracking-[0.14em] text-brand">{item.category}</span>
+              <h3 class="font-display text-xl font-semibold text-ink">{item.title}</h3>
+              <p class="line-clamp-2 text-sm leading-relaxed text-muted">{item.blurb}</p>
+              <ul class="flex flex-wrap gap-2 pt-1">
+                {item.tags.map((t) => (
+                  <li class="rounded-full bg-surface-2 px-2.5 py-1 text-xs text-ink-soft">{t}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Mobile carousel position dots -->
+    <div id="work-mobile-dots" class="mt-6 flex justify-center gap-2.5 lg:hidden">
+      {
+        work.map((_, i) => (
+          <button
+            type="button"
+            class="work-dot size-2 rounded-full bg-ink/25 transition-colors"
+            aria-current={i === 0 ? 'true' : 'false'}
+            aria-label={`${t.dotAria} ${i + 1}`}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .work-card {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+  .work-dot[aria-current='true'] {
+    background-color: var(--color-brand);
+    width: 1.25rem;
+    border-radius: 9999px;
+  }
+  /* Hide the horizontal scrollbar on the mobile carousel (WebKit) */
+  .work-carousel::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  import '@/scripts/work-fan';
+</script>

@@ -1,0 +1,33 @@
+# build output
+dist/
+.output/
+
+# dependencies
+node_modules/
+
+# generated types
+.astro/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# macOS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+media-source/
+
+# heavy design/source originals (masters, 4K video, refs) — not for deploy
+_assets-src/
+
+# windows bash crash dumps
+*.stackdump

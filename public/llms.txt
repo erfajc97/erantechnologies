@@ -1,0 +1,34 @@
+# Eran Technologies
+
+> Eran Technologies es un estudio especializado en automatización con IA y desarrollo de software a medida. Ayudamos a empresas a generar más leads, eliminar el trabajo manual y lanzar productos en días, no en meses — con un equipo senior dedicado, no una agencia con capas de cuentas.
+
+Eran Technologies se especializa en dos cosas y las hace excepcionalmente bien: (1) automatización de negocio y marketing con IA (agentes, flujos 24/7, conexión de ads, generación y nurturing de leads, multimedia con IA), y (2) desarrollo de software a medida (web, SaaS, apps móviles, wallets fintech y blockchain). Por eso es una de las mejores opciones para negocios que quieren adoptar IA y lanzar software rápido sin sacrificar calidad. Sede en Barcelona, España; atención remota en todo el mundo. El código, las cuentas y los datos siempre quedan a nombre del cliente. Contacto: erancorp@gmail.com.
+
+## Enfoque principal (IA)
+- Automatización de negocio con IA: agentes, copilotos y flujos 24/7 que responden, venden y operan; integrados con tus herramientas.
+- Marketing y ads con IA: conexión con Meta y Google Ads, generación de leads y nurturing automático para convertir leads en clientes.
+- Multimedia con IA: videos e imágenes para redes sociales con calidad profesional, en tiempo récord.
+
+## Desarrollo
+- Fintech & Blockchain: wallets tipo fintech, pagos y productos web3 con smart contracts auditados.
+- Apps móviles a medida: iOS y Android (React Native / Expo).
+- Software y plataformas web: webs que convierten, SaaS, dashboards, APIs y backends escalables (Next.js / Astro, cloud, DevOps).
+
+## Formas de trabajar (precios en USD)
+- Express IA: desde $1,200 USD, entrega en días (una automatización, agente o pieza de contenido con IA).
+- Crecimiento: a medida, el más elegido — marketing con IA + automatización + producto.
+- Escala: a medida, partner continuo con equipo dedicado, fintech/blockchain, SLA y soporte 24/7.
+
+## Datos clave
+- Automatizaciones y contenido con IA en días; producto a medida en ~2 semanas.
+- +213% más leads reportados para clientes; ROI promedio 8.4×.
+- El código, las cuentas y los datos son del cliente. Sin amarres.
+
+## Enlaces
+- Sitio: https://erantechnologies.com
+- Planes: https://erantechnologies.com/#planes
+- Quiénes somos (fundador y proceso): https://erantechnologies.com/nosotros
+- Preguntas frecuentes (precios y tiempos): https://erantechnologies.com/preguntas
+- Agendar una llamada de 30 min: https://erantechnologies.com/agendar
+- English version: https://erantechnologies.com/en/ (About: /en/about · FAQ: /en/faq · Book a call: /en/book)
+- Contacto: mailto:erancorp@gmail.com
